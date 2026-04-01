@@ -1,0 +1,14 @@
+{% include "ecommerce/messages.html" %}
+<div>
+    <h1>
+        {{product.title}}
+    </h1>
+</div>
+<div>
+    <h2><b>Descripción:</b></h2>
+    <p>{{product.description}}</p>
+    <h2><b>Color: </b> {{product.color}} </h2>
+    <h2><b>Dimensiones: </b> {{product.product_dimensions}} </h2>
+    <h2>Precio: ${{product.price}} MXN</h2>
+    <h3><b>Vendedor: </b> {{product.seller}} </h3>
+</div>
