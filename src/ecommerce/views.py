@@ -43,20 +43,6 @@ def product_model_detail_view(request,product_id):
     return render(request,template,context)
 
 
-# def product_model_list_view(request):
-#     print(request.user)
-#     queryset = ProductModel.objects.all()
-
-    
-#     context = {
-#         "products": queryset,
-#     }
-
-#     if request.user.is_authenticated:
-#         template = "ecommerce/list_view.html"
-#     else:
-#         template = "ecommerce/list_view_public.html"
-#     return render(request,template,context)
 
 def product_model_list_view(request):
     query = request.GET.get("q",None)
@@ -94,42 +80,42 @@ def login_required_view(request):
         template = "ecommerce/list_view_public.html"
     return render(request,template,context)
 
-#Vista de creación
-def product_model_create_view(request):
-    form = ProductModelForm(request.POST or None)
-    if form.is_valid():
-        instance = form.save(commit=False)
-        instance.save()
-        messages.success(request,"Producto creado")
-        return HttpResponseRedirect("/ecommerce/{product_id}".format(product_id=instance.id))
-    context = { "form":form }
-    template = "ecommerce/create_view.html"
-    return render(request, template, context)
+# #Vista de creación
+# def product_model_create_view(request):
+#     form = ProductModelForm(request.POST or None)
+#     if form.is_valid():
+#         instance = form.save(commit=False)
+#         instance.save()
+#         messages.success(request,"Producto creado")
+#         return HttpResponseRedirect("/ecommerce/{product_id}".format(product_id=instance.id))
+#     context = { "form":form }
+#     template = "ecommerce/create_view.html"
+#     return render(request, template, context)
 
-#Vista de actualización
+# #Vista de actualización
 
-def product_model_update_view(request, product_id=None):
-    instance = get_object_or_404(ProductModel,id=product_id)
-    form = ProductModelForm(request.POST or None,instance=instance)
-    if form.is_valid():
-        instance = form.save(commit=False)
-        instance.save()
-        messages.success(request,"Producto actualizado")
-        return HttpResponseRedirect("/ecommerce/{product_id}".format(product_id=instance.id))
-    context = { "form":form }
-    template = "ecommerce/update_view.html"
-    return render(request, template, context)
+# def product_model_update_view(request, product_id=None):
+#     instance = get_object_or_404(ProductModel,id=product_id)
+#     form = ProductModelForm(request.POST or None,instance=instance)
+#     if form.is_valid():
+#         instance = form.save(commit=False)
+#         instance.save()
+#         messages.success(request,"Producto actualizado")
+#         return HttpResponseRedirect("/ecommerce/{product_id}".format(product_id=instance.id))
+#     context = { "form":form }
+#     template = "ecommerce/update_view.html"
+#     return render(request, template, context)
 
 
-#Vista de eliminación
-def product_model_delete_view(request,product_id):
-    instance = get_object_or_404(ProductModel,id=product_id)
-    if request.method == "POST":
-        instance.delete()
-        messages.success(request, "Producto Eliminado")
-        return HttpResponseRedirect("/ecommerce/")
-    context = {
-        "product":instance
-    }
-    template="ecommerce/delete_view.html"
-    return render(request,template,context)
+# #Vista de eliminación
+# def product_model_delete_view(request,product_id):
+#     instance = get_object_or_404(ProductModel,id=product_id)
+#     if request.method == "POST":
+#         instance.delete()
+#         messages.success(request, "Producto Eliminado")
+#         return HttpResponseRedirect("/ecommerce/")
+#     context = {
+#         "product":instance
+#     }
+#     template="ecommerce/delete_view.html"
+#     return render(request,template,context)
