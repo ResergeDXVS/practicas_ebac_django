@@ -9,7 +9,5 @@ class ProductModelForm(forms.ModelForm):
             "title",
             "price",
             "description",
-            "seller",
-            "color",
-            "product_dimensions"
+            "state"
         ]
