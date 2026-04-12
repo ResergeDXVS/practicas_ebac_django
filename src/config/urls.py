@@ -23,7 +23,9 @@ urlpatterns = [
     path("up/", include("up.urls")),
     path("", include("pages.urls")),
     path("ecommerce/", include("ecommerce.urls")),
+    path("products/",include("projects.urls")),
     path("admin/", admin.site.urls),
+    
 ]
 if not settings.TESTING:
     urlpatterns = [
