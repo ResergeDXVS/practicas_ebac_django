@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "pages.apps.PagesConfig",
     "ecommerce.apps.EcommerceConfig",
     "projects.apps.ProjectsConfig",
+    "forms_test.apps.FormsTestConfig",
     "base.apps.BaseConfig",
     "django.contrib.admin",
     "django.contrib.auth",

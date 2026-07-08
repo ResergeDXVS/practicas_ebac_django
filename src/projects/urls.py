@@ -17,7 +17,6 @@ from projects.views import (
 
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
     path("about-us/", RedirectView.as_view(url="/products/about/")),
     path("about/", TemplateView.as_view(template_name="about.html")),
     path("team/", TemplateView.as_view(template_name="team.html")),
