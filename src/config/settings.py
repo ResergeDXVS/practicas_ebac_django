@@ -36,11 +36,14 @@ LOGIN_URL = "/admin/login/"
 
 # Application definitions
 INSTALLED_APPS = [
+    "rest_framework",
     "pages.apps.PagesConfig",
     "ecommerce.apps.EcommerceConfig",
     "projects.apps.ProjectsConfig",
     "forms_test.apps.FormsTestConfig",
     "test_templates.apps.TestTemplatesConfig",
+    "api.apps.ApiConfig",
+    "rest_examples.apps.RestExamplesConfig",
     "base.apps.BaseConfig",
     "django.contrib.admin",
     "django.contrib.auth",
