@@ -18,6 +18,10 @@ from .models import Product, DigitalProducts
 from .mixins import TemplateTitleMixin
 from .forms import ProductModelForm
 
+from rest_framework import generics
+from .pagination import ProductPagination, ProductLOPagination, ProductCursorPagination
+from .serializers import ProductSerializer
+
 
 class DigitalProductListView(ListView, TemplateTitleMixin):
     model = DigitalProducts
@@ -89,3 +93,10 @@ class ProtectedListView(LoginRequiredMixin,TemplateTitleMixin,ListView):
     
     def get_queryset(self):
         return Product.objects.filter(user=self.request.user)
+    
+class ProductListView(generics.ListAPIView):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+    pagination_class = ProductCursorPagination
+
+

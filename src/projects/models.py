@@ -9,6 +9,7 @@ class Product(models.Model):
 
     title = models.CharField(max_length=120)
     slug = models.SlugField(unique=True)
+    created = models.DateTimeField(auto_now_add=True)
 
     def get_absolute_url(self):
         return f"/products/products/{self.slug}"
